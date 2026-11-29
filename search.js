@@ -216,9 +216,9 @@
     return cache[key];
   }
 
-  // Details for a window of titles, in the same order, with redirects followed and merged.
-  function details(endpoint, titles, props) {
-    if (!titles.length) return Promise.resolve([]);
+  // The page each title leads to, with redirects followed: { title: page }.
+  function pagesFor(endpoint, titles, props) {
+    if (!titles.length) return Promise.resolve({});
     var params = Object.assign({ action: 'query', titles: titles.join('|'), redirects: '1' }, props);
     return api(params, endpoint).then(function (data) {
       var q = data.query || {};
@@ -227,19 +227,69 @@
       (q.redirects || []).forEach(function (r) { to[r.from] = r.to; });
       var pages = {};
       (q.pages || []).forEach(function (p) { pages[p.title] = p; });
-      var seen = new Set();
-      var out = [];
+      var out = {};
       titles.forEach(function (t) {
         var target = t;
         for (var i = 0; i < 3 && to[target]; i++) target = to[target];
-        var p = pages[target];
-        if (p && !p.missing && !seen.has(target)) {
-          seen.add(target);
+        if (pages[target] && !pages[target].missing) out[t] = pages[target];
+      });
+      return out;
+    });
+  }
+
+  // Details for a window of titles, in the same order, with redirects merged.
+  function details(endpoint, titles, props) {
+    return pagesFor(endpoint, titles, props).then(function (byTitle) {
+      var seen = new Set();
+      var out = [];
+      titles.forEach(function (t) {
+        var p = byTitle[t];
+        if (p && !seen.has(p.title)) {
+          seen.add(p.title);
           out.push(p);
         }
       });
       return out;
     });
+  }
+
+  var REFINE_LIMIT = MAX_HITS;   // how many article hits are checked against what the reader actually sees
+
+  // The wikis search page source, so a word that a template adds (the day pages say "Rundean
+  // calendar" only through {{Dayintro}}) slips past an exclusion. Check the opening text of the
+  // first REFINE_LIMIT hits and drop those that show an excluded word.
+  function refine(found, query) {
+    if (!query.exclude.length || !found.titles.length) return Promise.resolve(found);
+    var key = 'refine|' + JSON.stringify(query);
+    if (cache[key]) return cache[key];
+    var head = found.titles.slice(0, REFINE_LIMIT);
+    var batches = [];
+    for (var i = 0; i < head.length; i += 20) batches.push(head.slice(i, i + 20));
+    var drop = new Set();
+    var chain = Promise.resolve();
+    for (var g = 0; g < batches.length; g += 4) {
+      chain = chain.then(function (group) {
+        return Promise.all(group.map(function (batch) {
+          return pagesFor(API, batch, {
+            prop: 'extracts|pageprops', ppprop: 'shortdesc', exintro: '1', explaintext: '1', exlimit: '20'
+          }).then(function (byTitle) {
+            batch.forEach(function (t) {
+              var p = byTitle[t];
+              var seen = t + ' ' + (p ? (p.title + ' ' + (p.extract || '') + ' ' + ((p.pageprops && p.pageprops.shortdesc) || '')) : '');
+              if (query.exclude.some(function (term) { return textMatches(seen, term); })) drop.add(t);
+            });
+          });
+        }));
+      }.bind(null, batches.slice(g, g + 4)));
+    }
+    cache[key] = chain.then(function () {
+      return {
+        titles: found.titles.filter(function (t) { return !drop.has(t); }),
+        more: found.more,
+        suggestion: found.suggestion
+      };
+    });
+    return cache[key];
   }
 
   function countText(start, shown, found) {
@@ -266,24 +316,71 @@
     return a;
   }
 
-  function directoryMatches(query) {
-    function matches(text, term) {
-      return new RegExp(termPattern(term), 'i').test(text) ||
-        new RegExp(termPattern(fold(term)), 'i').test(fold(text));
+  // ---------------------------------------------------------------- this site
+
+  var SITE_PAGES = ['about.html', 'help.html', 'calendar.html'];
+  var sitePageText = null;
+
+  function textMatches(text, term) {
+    return new RegExp(termPattern(term), 'i').test(text) ||
+      new RegExp(termPattern(fold(term)), 'i').test(fold(text));
+  }
+
+  // Does a piece of text satisfy the query? intitle: terms are checked against the title alone.
+  function queryMatches(query, title, text) {
+    return query.clauses.length > 0 && query.clauses.every(function (clause) {
+      return clause.some(function (term) { return textMatches(term.title ? title : title + ' ' + text, term.text); });
+    }) && !query.exclude.some(function (term) { return textMatches(title + ' ' + text, term); });
+  }
+
+  // The site's own pages, fetched once: their titles and the text of their main section.
+  function loadSitePages() {
+    if (!sitePageText) {
+      sitePageText = Promise.all(SITE_PAGES.map(function (url) {
+        return fetch(url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (source) {
+          var doc = new DOMParser().parseFromString(source, 'text/html');
+          var body = doc.querySelector('#help') || doc.querySelector('#clock') || doc.body;
+          var text = body ? body.textContent.replace(/\s+/g, ' ').trim() : '';
+          if (url === 'calendar.html') {
+            var clock = doc.querySelector('#clock');
+            text = clock ? clock.textContent.replace(/\s+/g, ' ').trim() : text;
+          }
+          return { url: url, title: doc.title || url, text: text };
+        }).catch(function () { return null; });
+      })).then(function (pages) { return pages.filter(Boolean); });
     }
+    return sitePageText;
+  }
+
+  // A stretch of text around the first match, for the result line.
+  function excerpt(text, query) {
+    var at = -1;
+    query.clauses.forEach(function (clause) {
+      clause.forEach(function (term) {
+        var m = new RegExp(termPattern(term.text), 'i').exec(text);
+        if (m && (at === -1 || m.index < at)) at = m.index;
+      });
+    });
+    if (at === -1) return shorten(text);
+    var from = Math.max(0, text.lastIndexOf(' ', Math.max(0, at - 80)));
+    var cut = text.slice(from, from + 220);
+    if (from + 220 < text.length) cut = cut.replace(/\s+\S*$/, '') + '...';
+    return (from > 0 ? '...' : '') + cut.trim();
+  }
+
+  function directoryMatches(query) {
     var seen = {};
     var found = [];
     document.querySelectorAll('#directory .category').forEach(function (cat) {
       var head = cat.querySelector('.head');
       var section = head ? head.textContent.trim() : '';
+      var small = cat.querySelector('small');
+      var description = small && !small.querySelector('a') ? small.textContent.trim() : '';
       cat.querySelectorAll('a').forEach(function (a) {
         var title = a.textContent.trim();
         var label = title === section ? title : section + ': ' + title;
         if (seen[a.href]) return;
-        var ok = query.clauses.length && query.clauses.every(function (clause) {
-          return clause.some(function (term) { return matches(label, term.text); });
-        }) && !query.exclude.some(function (term) { return matches(label, term); });
-        if (!ok) return;
+        if (!queryMatches(query, label, a === head ? description : '')) return;
         seen[a.href] = true;
         found.push({ label: label, href: a.href });
       });
@@ -291,20 +388,34 @@
     return found;
   }
 
-  function showDirectory(query, words) {
-    var found = directoryMatches(query);
-    var head = heading('Chron Directory');
+  function showSite(query, words, mine) {
+    var head = heading('Chron Site');
+    var count = head.querySelector('.count');
+    var body = el('div');
+    count.textContent = '(searching...)';
     results.appendChild(head);
-    if (!found.length) {
-      results.appendChild(note('No matches in the Chron directory.'));
-      return;
-    }
-    head.querySelector('.count').textContent = '(1-' + found.length + ' of ' + found.length + ')';
-    var list = el('ol', { class: 'tight' });
-    found.forEach(function (m) {
-      list.appendChild(el('li', {}, [el('b', {}, [el('a', { href: m.href }, bolded(m.label, words))])]));
+    results.appendChild(body);
+    var links = directoryMatches(query);
+    loadSitePages().then(function (pages) {
+      if (mine !== run) return;
+      var hits = pages.filter(function (p) { return queryMatches(query, p.title, p.text); });
+      var total = links.length + hits.length;
+      count.textContent = total ? '(1-' + total + ' of ' + total + ')' : '';
+      if (!total) {
+        body.appendChild(note('No matches on this site.'));
+        return;
+      }
+      var list = el('ol', { class: 'tight' });
+      links.forEach(function (m) {
+        list.appendChild(el('li', {}, [el('b', {}, [el('a', { href: m.href }, bolded(m.label, words))])]));
+      });
+      hits.forEach(function (p) {
+        var li = el('li', {}, [el('a', { href: p.url }, bolded(p.title, words))]);
+        append(li, [' - '].concat(bolded(excerpt(p.text, query), words)));
+        list.appendChild(li);
+      });
+      body.appendChild(list);
     });
-    results.appendChild(list);
   }
 
   function showCategories(q, query, words, box, mine) {
@@ -387,6 +498,10 @@
     find(DICT_API, '0', query, false).then(function (found) {
       var shown = found.titles.slice(0, DICT_LIMIT);
       return details(DICT_API, shown, { prop: 'revisions', rvprop: 'content', rvslots: 'main' }).then(function (pages) {
+        pages = pages.filter(function (p) {
+          var seen = p.title + ' ' + firstSense(p.revisions ? p.revisions[0].slots.main.content : '').sense;
+          return !query.exclude.some(function (term) { return textMatches(seen, term); });
+        });
         if (mine !== run || !pages.length) return;
         var head = heading('Weltwörterbuch Entries');
         head.querySelector('.count').textContent = countText(0, shown.length, found);
@@ -420,6 +535,8 @@
     results.appendChild(body);
 
     find(API, '0', query, false).then(function (found) {
+      return refine(found, query);
+    }).then(function (found) {
       var shown = found.titles.slice(start, start + PER_PAGE);
       return details(API, shown, {
         prop: 'pageprops|extracts|categories', ppprop: 'shortdesc',
@@ -427,12 +544,24 @@
         clshow: '!hidden', cllimit: 'max'
       }).then(function (pages) {
         if (mine !== run) return;
+        // The wikis search page source, so text a template adds can slip past an exclusion; drop it here.
+        pages = pages.filter(function (p) {
+          var seen = p.title + ' ' + (p.extract || '') + ' ' + ((p.pageprops && p.pageprops.shortdesc) || '');
+          return !query.exclude.some(function (term) { return textMatches(seen, term); });
+        });
         count.textContent = pages.length ? countText(start, shown.length, found) : '';
         if (found.suggestion) {
           body.appendChild(el('p', {}, ['Did you mean: ', el('b', {}, [el('i', {}, [searchLink(found.suggestion, 0, found.suggestion)])]), '?']));
         }
+        var nav = el('p', { class: 'pages' });
+        if (start > 0) nav.appendChild(searchLink(q, Math.max(0, start - PER_PAGE), 'Previous'));
+        if (start + PER_PAGE < found.titles.length) {
+          if (start > 0) nav.appendChild(document.createTextNode('   '));
+          nav.appendChild(searchLink(q, start + PER_PAGE, 'Next'));
+        }
         if (!pages.length) {
-          body.appendChild(note('No matching articles.'));
+          body.appendChild(note(start + PER_PAGE < found.titles.length ? 'Nothing left on this page.' : 'No matching articles.'));
+          if (nav.childNodes.length) body.appendChild(nav);
           return;
         }
         var list = el('ol', { start: String(start + 1) });
@@ -456,13 +585,6 @@
           list.appendChild(li);
         });
         body.appendChild(list);
-
-        var nav = el('p', { class: 'pages' });
-        if (start > 0) nav.appendChild(searchLink(q, Math.max(0, start - PER_PAGE), 'Previous'));
-        if (start + PER_PAGE < found.titles.length) {
-          if (start > 0) nav.appendChild(document.createTextNode('   '));
-          nav.appendChild(searchLink(q, start + PER_PAGE, 'Next'));
-        }
         if (nav.childNodes.length) body.appendChild(nav);
       });
     }).catch(function () {
@@ -487,7 +609,7 @@
       results.appendChild(note('Type at least one word to search for; on its own, a minus sign only leaves words out.'));
     } else {
       if (!start) {
-        if (on('chron')) showDirectory(query, words);
+        if (on('chron')) showSite(query, words, mine);
         if (on('weltenzyklopadie')) {
           var box = el('div');
           results.appendChild(box);
