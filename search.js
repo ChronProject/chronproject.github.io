@@ -188,8 +188,8 @@
   function showDictionary(q, words, box, mine) {
     api({
       action: 'query',
-      list: 'search', srsearch: q, srnamespace: '0', srlimit: DICT_LIMIT, srinfo: 'totalhits', srprop: '',
-      generator: 'search', gsrsearch: q, gsrnamespace: '0', gsrlimit: DICT_LIMIT,
+      list: 'search', srsearch: q, srwhat: 'text', srnamespace: '0', srlimit: DICT_LIMIT, srinfo: 'totalhits', srprop: '',
+      generator: 'search', gsrsearch: q, gsrwhat: 'text', gsrnamespace: '0', gsrlimit: DICT_LIMIT,
       redirects: '1',
       prop: 'revisions', rvprop: 'content', rvslots: 'main'
     }, DICT_API).then(function (data) {
@@ -235,9 +235,9 @@
 
     api({
       action: 'query',
-      list: 'search', srsearch: q, srnamespace: '0', srlimit: PER_PAGE, sroffset: start,
+      list: 'search', srsearch: q, srwhat: 'text', srnamespace: '0', srlimit: PER_PAGE, sroffset: start,
       srinfo: 'totalhits|suggestion', srprop: '',
-      generator: 'search', gsrsearch: q, gsrnamespace: '0', gsrlimit: PER_PAGE, gsroffset: start,
+      generator: 'search', gsrsearch: q, gsrwhat: 'text', gsrnamespace: '0', gsrlimit: PER_PAGE, gsroffset: start,
       redirects: '1',
       prop: 'pageprops|extracts|categories', ppprop: 'shortdesc',
       exintro: '1', explaintext: '1', exsentences: '1', exlimit: PER_PAGE,
