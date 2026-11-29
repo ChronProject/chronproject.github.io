@@ -1,7 +1,14 @@
 (function () {
   var API = 'https://weltenzyklopadie.miraheze.org/w/api.php';
   var WIKI = 'https://weltenzyklopadie.miraheze.org/wiki/';
+  var DICT_API = 'https://weltworterbuch.miraheze.org/w/api.php';
+  var DICT_WIKI = 'https://weltworterbuch.miraheze.org/wiki/';
   var PER_PAGE = 20;
+  var DICT_LIMIT = 10;
+  var PARTS_OF_SPEECH = ['Noun', 'Proper noun', 'Verb', 'Adjective', 'Adverb', 'Pronoun', 'Preposition',
+    'Postposition', 'Conjunction', 'Interjection', 'Numeral', 'Determiner', 'Article', 'Particle', 'Prefix',
+    'Suffix', 'Affix', 'Phrase', 'Proverb', 'Idiom', 'Symbol', 'Letter', 'Abbreviation', 'Initialism',
+    'Acronym', 'Contraction'];
 
   var form = document.getElementById('search');
   var input = form.elements.search;
@@ -18,8 +25,8 @@
     return node;
   }
 
-  function pageUrl(title) {
-    return WIKI + encodeURIComponent(title.replace(/ /g, '_')).replace(/%3A/g, ':').replace(/%2F/g, '/');
+  function pageUrl(title, base) {
+    return (base || WIKI) + encodeURIComponent(title.replace(/ /g, '_')).replace(/%3A/g, ':').replace(/%2F/g, '/');
   }
 
   function fold(s) {
@@ -57,11 +64,11 @@
     return a;
   }
 
-  function api(params) {
+  function api(params, endpoint) {
     params.format = 'json';
     params.formatversion = '2';
     params.origin = '*';
-    return fetch(API + '?' + new URLSearchParams(params)).then(function (r) {
+    return fetch((endpoint || API) + '?' + new URLSearchParams(params)).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     });
@@ -129,6 +136,91 @@
       box.appendChild(list);
       if (total > pages.length) {
         box.appendChild(el('blockquote', {}, ['[ ', el('a', { href: WIKI + 'Special:Search?fulltext=1&ns14=1&search=' + encodeURIComponent(q) }, ['more...']), ' ]']));
+      }
+    }).catch(function () {});
+  }
+
+  // Wikitext of a dictionary sense to plain text: keep the visible words of links and
+  // link-like templates ({{wz|Sakan}}, {{wt|empire}}, {{lg|rare}}), drop every other template.
+  function plain(text) {
+    var before;
+    do {
+      before = text;
+      text = text.replace(/\{\{([^{}]*)\}\}/g, function (all, inner) {
+        var parts = inner.split('|').map(function (p) { return p.trim(); });
+        var name = parts[0].toLowerCase();
+        var args = parts.slice(1).filter(function (p) { return p.indexOf('=') === -1; });
+        if (/^(wz|wt|wp|w|wikipedia)$/.test(name)) return (args[1] || args[0] || '').replace(/#.*$/, '');
+        if (/^(l|m|link|mention)$/.test(name)) return args[2] || args[1] || '';
+        if (/^(lg|lb|label|q|qualifier|i|gloss)$/.test(name)) return args.length ? args[args.length - 1] : '';
+        return '';
+      });
+    } while (text !== before);
+    return text
+      .replace(/\[\[([^|\]]*)(?:\|([^\]]*))?\]\]/g, function (all, target, label) {
+        return label || target.replace(/^.*:/, '').replace(/#.*$/, '');
+      })
+      .replace(/'{2,}/g, '')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function firstSense(wikitext) {
+    var language = '';
+    var pos = '';
+    var lines = wikitext.split('\n');
+    for (var i = 0; i < lines.length; i++) {
+      var h = lines[i].match(/^(=+)\s*([^=]+?)\s*\1\s*$/);
+      if (h) {
+        if (h[1].length === 2) language = h[2];
+        else if (PARTS_OF_SPEECH.indexOf(h[2]) !== -1) pos = h[2].toLowerCase();
+        continue;
+      }
+      if (pos && /^#(?![:*#])/.test(lines[i])) {
+        var sense = plain(lines[i].replace(/^#\s*/, ''));
+        if (sense) return { language: language, pos: pos, sense: sense };
+      }
+    }
+    return { language: language, pos: pos, sense: '' };
+  }
+
+  function showDictionary(q, words, box, mine) {
+    api({
+      action: 'query',
+      list: 'search', srsearch: q, srnamespace: '0', srlimit: DICT_LIMIT, srinfo: 'totalhits', srprop: '',
+      generator: 'search', gsrsearch: q, gsrnamespace: '0', gsrlimit: DICT_LIMIT,
+      redirects: '1',
+      prop: 'revisions', rvprop: 'content', rvslots: 'main'
+    }, DICT_API).then(function (data) {
+      if (mine !== run || !data.query || !data.query.pages) return;
+      var pages = data.query.pages.sort(byIndex);
+      var total = data.query.searchinfo.totalhits;
+      var head = heading('Weltwörterbuch Entries');
+      head.querySelector('.count').textContent = range(0, data.query.search.length, total);
+      box.appendChild(head);
+      var list = el('ol');
+      pages.forEach(function (p) {
+        var text = p.revisions ? p.revisions[0].slots.main.content : '';
+        var entry = firstSense(text);
+        var url = pageUrl(p.title, DICT_WIKI);
+        var li = el('li', {}, [el('a', { href: url }, bolded(p.title, words))]);
+        var kind = [entry.language, entry.pos].filter(Boolean).join(' ');
+        if (kind) li.appendChild(el('i', {}, [' (' + kind + ')']));
+        if (entry.sense) {
+          var sense = entry.sense.length > 220 ? entry.sense.slice(0, 217).replace(/\s+\S*$/, '') + '...' : entry.sense;
+          li.appendChild(document.createTextNode(' - '));
+          bolded(sense, words).forEach(function (part) {
+            li.appendChild(typeof part === 'string' ? document.createTextNode(part) : part);
+          });
+        }
+        li.appendChild(el('br'));
+        li.appendChild(el('small', {}, [el('i', {}, ['-- ' + url])]));
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+      if (total > data.query.search.length) {
+        box.appendChild(el('blockquote', {}, ['[ ', el('a', { href: DICT_WIKI + 'Special:Search?fulltext=1&search=' + encodeURIComponent(q) }, ['more...']), ' ]']));
       }
     }).catch(function () {});
   }
@@ -222,6 +314,9 @@
       var box = el('div');
       results.appendChild(box);
       showCategories(q, words, box, mine);
+      var dictBox = el('div');
+      results.appendChild(dictBox);
+      showDictionary(q, words, dictBox, mine);
     }
     showArticles(q, words, start, mine);
 
@@ -234,6 +329,8 @@
     results.appendChild(el('p', { class: 'elsewhere' }, [
       '"', el('b', {}, [q]), '" search on: ',
       el('a', { href: WIKI + 'Special:Search?fulltext=1&search=' + encodeURIComponent(q) }, ['Weltenzyklopädie']),
+      ' - ',
+      el('a', { href: DICT_WIKI + 'Special:Search?fulltext=1&search=' + encodeURIComponent(q) }, ['Weltwörterbuch']),
       ' - ', back
     ]));
   }
