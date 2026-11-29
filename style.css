@@ -1,0 +1,86 @@
+:root {
+  --bg: #f7f6f2;
+  --fg: #1c1c1a;
+  --muted: #6a6a64;
+  --link: #1d5b9e;
+  --line: #dcdbd4;
+}
+
+:root[data-theme="dark"] {
+  --bg: #151514;
+  --fg: #e6e5df;
+  --muted: #9b9a93;
+  --link: #82b2e8;
+  --line: #2e2e2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 44rem;
+  padding: 2rem 1rem 4rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.6 Georgia, "Times New Roman", serif;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  margin: 0;
+  font-size: 2.2rem;
+  font-weight: normal;
+}
+
+h2 {
+  margin: 2.5rem 0 0.5rem;
+  font-size: 1.1rem;
+  font-weight: normal;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+a {
+  color: var(--link);
+}
+
+.links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.links a {
+  font-size: 1.15rem;
+}
+
+.links p {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+}
+
+#theme-toggle {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  cursor: pointer;
+}

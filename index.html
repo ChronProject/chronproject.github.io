@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Chron</h1>
+  <button id="theme-toggle" type="button">Dark mode</button>
+</header>
+
+<main>
+  <section>
+    <h2>Projects</h2>
+    <ul class="links">
+      <li>
+        <a href="https://weltenzyklopadie.miraheze.org/">Weltenzyklopädie</a>
+        <p>The wiki</p>
+      </li>
+      <li>
+        <a href="#">The New Concert</a>
+        <p>The game</p>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Sites</h2>
+    <ul class="links">
+    </ul>
+  </section>
+</main>
+
+<script src="theme.js"></script>
+</body>
+</html>
