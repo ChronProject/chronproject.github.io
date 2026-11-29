@@ -3,7 +3,7 @@
   var button = document.getElementById('theme-toggle');
 
   function update() {
-    button.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+    button.textContent = root.dataset.theme === 'dark' ? 'light mode' : 'dark mode';
   }
 
   button.addEventListener('click', function () {

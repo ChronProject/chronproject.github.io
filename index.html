@@ -15,33 +15,86 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <h1>Chron</h1>
-  <button id="theme-toggle" type="button">Dark mode</button>
-</header>
+<div id="page">
 
-<main>
-  <section>
-    <h2>Projects</h2>
-    <ul class="links">
-      <li>
-        <a href="https://weltenzyklopadie.miraheze.org/">Weltenzyklopädie</a>
-        <p>The wiki</p>
-      </li>
-      <li>
-        <a href="https://fayfayl.github.io/The_New_Concert/">The New Concert</a>
-        <p>The game</p>
-      </li>
-    </ul>
-  </section>
+<div id="masthead">
+  <div class="icons">
+    <a href="https://weltenzyklopadie.miraheze.org/"><img src="img/wiki.svg" alt="">Wiki</a>
+    <a href="https://fayfayl.github.io/The_New_Concert/"><img src="img/game.svg" alt="">Game</a>
+  </div>
+  <div id="logo">Chron</div>
+  <div class="icons">
+    <a href="#sites"><img src="img/sites.svg" alt="">Sites</a>
+    <a href="https://github.com/ChronProject"><img src="img/source.svg" alt="">Source</a>
+  </div>
+</div>
 
-  <section>
-    <h2>Sites</h2>
-    <ul class="links">
-    </ul>
-  </section>
-</main>
+<div id="bar"></div>
+<div id="links">
+  <a href="https://weltenzyklopadie.miraheze.org/"><b>wiki</b></a> |
+  <a href="https://fayfayl.github.io/The_New_Concert/">game</a> |
+  <a href="#sites">sites</a> |
+  <button id="theme-toggle" type="button">dark mode</button>
+</div>
 
+<form id="search" action="https://weltenzyklopadie.miraheze.org/w/index.php" method="get">
+  <input type="text" name="search" size="30" aria-label="Search the Weltenzyklopädie">
+  <input type="submit" value="Search">
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Search"><small><i>advanced</i></small></a>
+</form>
+
+<div id="main">
+  <div id="directory">
+    <div class="category">
+      <a href="https://weltenzyklopadie.miraheze.org/" class="head">Weltenzyklopädie</a><br>
+      <small>
+        <a href="https://weltenzyklopadie.miraheze.org/wiki/Main_Page">Main Page</a>,
+        <a href="https://weltenzyklopadie.miraheze.org/wiki/Category:Countries_by_continent">Countries</a>,
+        <a href="https://weltenzyklopadie.miraheze.org/wiki/Portal:Current_events">Current events</a>,
+        <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Random">Random article</a>...
+      </small>
+    </div>
+    <div class="category">
+      <a href="https://fayfayl.github.io/The_New_Concert/" class="head">The New Concert</a> <span class="new">new!</span><br>
+      <small>
+        <a href="https://fayfayl.github.io/The_New_Concert/">Play</a>,
+        <a href="https://github.com/fayfayl/The_New_Concert">Source</a>
+      </small>
+    </div>
+    <div class="category" id="sites">
+      <span class="head">In-universe sites</span><br>
+      <small><i>Coming soon</i></small>
+    </div>
+    <div class="category">
+      <a href="https://github.com/ChronProject" class="head">ChronProject</a><br>
+      <small>
+        <a href="https://github.com/ChronProject/chronproject.github.io">This page</a>
+      </small>
+    </div>
+  </div>
+
+  <div id="side">
+    <div class="box">
+      <div class="boxhead">What's New</div>
+      <ul>
+        <li><small><a href="https://fayfayl.github.io/The_New_Concert/">The New Concert</a> is now linked from here</small></li>
+        <li><small>Chron home page opens</small></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div id="footer">
+  <small>
+    <a href="https://weltenzyklopadie.miraheze.org/">Weltenzyklopädie</a> -
+    <a href="https://fayfayl.github.io/The_New_Concert/">The New Concert</a> -
+    <a href="https://github.com/ChronProject">GitHub</a>
+    <br>
+    Copyright &copy; 2026 Chron
+  </small>
+</div>
+
+</div>
 <script src="theme.js"></script>
 </body>
 </html>

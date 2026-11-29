@@ -1,86 +1,226 @@
 :root {
-  --bg: #f7f6f2;
-  --fg: #1c1c1a;
-  --muted: #6a6a64;
-  --link: #1d5b9e;
-  --line: #dcdbd4;
+  --bg: #ffffff;
+  --text: #000000;
+  --muted: #666666;
+  --link: #0000ee;
+  --visited: #551a8b;
+  --active: #ff0000;
+  --green: #669933;
+  --grey: #cccccc;
+  --frame: #3366cc;
+  --boxhead: #e0d0b0;
+  --field: #ffffff;
 }
 
 :root[data-theme="dark"] {
-  --bg: #151514;
-  --fg: #e6e5df;
-  --muted: #9b9a93;
-  --link: #82b2e8;
-  --line: #2e2e2b;
-}
-
-* {
-  box-sizing: border-box;
+  --bg: #000033;
+  --text: #e8e8e8;
+  --muted: #9999aa;
+  --link: #66aaff;
+  --visited: #cc99ff;
+  --active: #ff6666;
+  --green: #3d6b1f;
+  --grey: #333355;
+  --frame: #3366cc;
+  --boxhead: #4d4230;
+  --field: #111144;
 }
 
 body {
-  margin: 0 auto;
-  max-width: 44rem;
-  padding: 2rem 1rem 4rem;
+  margin: 0;
+  padding: 8px;
   background: var(--bg);
-  color: var(--fg);
-  font: 1rem/1.6 Georgia, "Times New Roman", serif;
+  color: var(--text);
+  font-family: "Times New Roman", Times, serif;
+  font-size: 16px;
 }
 
-header {
+a:link { color: var(--link); }
+a:visited { color: var(--visited); }
+a:hover, a:active { color: var(--active); }
+
+small {
+  font-size: 13px;
+}
+
+#page {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+#masthead {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--line);
 }
 
-h1 {
-  margin: 0;
-  font-size: 2.2rem;
-  font-weight: normal;
+.icons {
+  display: flex;
+  gap: 14px;
 }
 
-h2 {
-  margin: 2.5rem 0 0.5rem;
-  font-size: 1.1rem;
-  font-weight: normal;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.icons a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font: 11px Arial, Helvetica, sans-serif;
 }
 
-a {
-  color: var(--link);
+.icons img {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 2px;
 }
 
-.links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+#logo {
+  font: italic bold 46px Georgia, "Times New Roman", serif;
+  color: #cc0000;
+  text-shadow: 2px 2px 0 #999999;
+  letter-spacing: -1px;
+  line-height: 1;
 }
 
-.links li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--line);
+:root[data-theme="dark"] #logo {
+  color: #ff3333;
+  text-shadow: 2px 2px 0 #000000;
 }
 
-.links a {
-  font-size: 1.15rem;
+#bar {
+  height: 6px;
+  margin-top: 6px;
+  background: var(--green);
 }
 
-.links p {
-  margin: 0.15rem 0 0;
-  color: var(--muted);
+#links {
+  padding: 3px 6px;
+  background: var(--grey);
+  text-align: right;
+  font: 13px Arial, Helvetica, sans-serif;
 }
 
 #theme-toggle {
-  padding: 0.35rem 0.8rem;
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  background: transparent;
-  color: var(--fg);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--link);
   font: inherit;
+  text-decoration: underline;
   cursor: pointer;
+}
+
+#theme-toggle:hover {
+  color: var(--active);
+}
+
+#search {
+  margin: 14px 0;
+  text-align: center;
+}
+
+#search input[type="text"] {
+  background: var(--field);
+  color: var(--text);
+  border: 2px inset var(--grey);
+}
+
+#main {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+#directory {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.category .head {
+  font: bold 16px Arial, Helvetica, sans-serif;
+}
+
+span.head {
+  color: var(--text);
+}
+
+.new {
+  color: #ff0000;
+  font: italic bold 11px Arial, Helvetica, sans-serif;
+}
+
+#side {
+  width: 200px;
+}
+
+.box {
+  border: 2px solid var(--frame);
+}
+
+.boxhead {
+  padding: 2px;
+  background: var(--boxhead);
+  text-align: center;
+  font: bold 13px Arial, Helvetica, sans-serif;
+}
+
+.box ul {
+  margin: 4px 6px 6px 0;
+  padding-left: 20px;
+  list-style: none;
+}
+
+.box li {
+  margin-bottom: 4px;
+}
+
+.box li::before {
+  content: "\00b7";
+  font-weight: bold;
+  margin-left: -12px;
+  margin-right: 6px;
+}
+
+#footer {
+  margin-top: 28px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grey);
+  text-align: center;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  #main {
+    flex-direction: column;
+  }
+
+  #side {
+    width: 100%;
+  }
+
+  #directory {
+    grid-template-columns: 1fr;
+  }
+
+  #masthead {
+    flex-wrap: wrap;
+  }
+
+  #logo {
+    order: -1;
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: center;
+    font-size: 36px;
+  }
+
+  .icons {
+    flex: 1;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  #search input[type="text"] {
+    width: 55%;
+  }
 }
