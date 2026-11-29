@@ -1,0 +1,28 @@
+name: Post What's New to Discord
+
+on:
+  push:
+    branches: [main]
+    paths: [whatsnew.html]
+  workflow_dispatch:
+    inputs:
+      post:
+        description: Id of the post to send
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send new posts
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          BEFORE: ${{ github.event.before }}
+          POST: ${{ inputs.post }}
+        run: python3 .github/scripts/whatsnew.py
