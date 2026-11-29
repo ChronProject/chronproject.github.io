@@ -389,7 +389,7 @@
   }
 
   function showSite(query, words, mine) {
-    var head = heading('Chron Site');
+    var head = heading('Chron Directory');
     var count = head.querySelector('.count');
     var body = el('div');
     count.textContent = '(searching...)';
@@ -402,7 +402,7 @@
       var total = links.length + hits.length;
       count.textContent = total ? '(1-' + total + ' of ' + total + ')' : '';
       if (!total) {
-        body.appendChild(note('No matches on this site.'));
+        body.appendChild(note('No matches in the Chron directory.'));
         return;
       }
       var list = el('ol', { class: 'tight' });
