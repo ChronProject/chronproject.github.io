@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron Help</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+<div id="masthead">
+  <div class="icons">
+    <a href="https://weltenzyklopadie.miraheze.org/wiki/Rundean_calendar"><img src="img/calendar.svg" alt="">Calendar</a>
+    <a href="./#whatsnew"><img src="img/new.svg" alt="">What's New</a>
+  </div>
+  <a id="logo" href="./">Chron</a>
+  <div class="icons">
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.svg" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.svg" alt="">Help</a>
+  </div>
+</div>
+
+<div id="bar"></div>
+<div id="links">
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Weltenzyklop%C3%A4die:About"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
+</div>
+
+<div id="help">
+  <h2>Chron Help</h2>
+
+  <p><b>Search</b><br>
+  The search box on the <a href="./">front page</a> looks through the Chron directory and the
+  <a href="https://weltenzyklopadie.miraheze.org/">Weltenzyklopädie</a> at once. Results come in three groups:
+  links from the directory, wiki categories and wiki articles, twenty articles to a page. Put a phrase in quotes
+  to find it exactly, and put a minus sign before a word to leave it out, as in <i>"Sapient War" -Fourth</i>.</p>
+
+  <p><b>Personalise</b><br>
+  Choose a light or dark colour scheme. Your browser remembers the choice.</p>
+
+  <p><b>What's New</b><br>
+  The latest additions to the directory.</p>
+
+  <p><b>Calendar</b><br>
+  The Rundean calendar, which much of the world uses.</p>
+</div>
+
+<div id="footer">
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
+</div>
+
+</div>
+<script src="theme.js"></script>
+</body>
+</html>

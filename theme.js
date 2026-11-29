@@ -1,17 +1,21 @@
 (function () {
   var root = document.documentElement;
-  var button = document.getElementById('theme-toggle');
+  var link = document.getElementById('personalise-link');
+  var panel = document.getElementById('personalise');
 
-  function update() {
-    button.textContent = root.dataset.theme === 'dark' ? 'light mode' : 'dark mode';
-  }
-
-  button.addEventListener('click', function () {
-    var theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = theme;
-    try { localStorage.setItem('chron-theme', theme); } catch (e) {}
-    update();
+  document.querySelectorAll('input[name="theme"]').forEach(function (input) {
+    input.checked = input.value === root.dataset.theme;
+    input.addEventListener('change', function () {
+      if (!input.checked) return;
+      root.dataset.theme = input.value;
+      try { localStorage.setItem('chron-theme', input.value); } catch (e) {}
+    });
   });
 
-  update();
+  if (link && panel) {
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      panel.hidden = !panel.hidden;
+    });
+  }
 })();

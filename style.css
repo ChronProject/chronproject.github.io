@@ -80,6 +80,10 @@ small {
   line-height: 1;
 }
 
+a#logo {
+  text-decoration: none;
+}
+
 :root[data-theme="dark"] #logo {
   color: #ff3333;
   text-shadow: 2px 2px 0 #000000;
@@ -98,18 +102,14 @@ small {
   font: 13px Arial, Helvetica, sans-serif;
 }
 
-#theme-toggle {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--link);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+#personalise .box {
+  width: 260px;
+  margin: 10px auto 0;
 }
 
-#theme-toggle:hover {
-  color: var(--active);
+#personalise p {
+  margin: 6px;
+  text-align: center;
 }
 
 #search {
@@ -183,6 +183,15 @@ span.head {
 
 [hidden] {
   display: none !important;
+}
+
+#help h2 {
+  margin: 20px 0 12px;
+  font: bold 20px Arial, Helvetica, sans-serif;
+}
+
+#help p {
+  margin: 0 0 14px;
 }
 
 #results .for {

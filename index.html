@@ -19,25 +19,34 @@
 
 <div id="masthead">
   <div class="icons">
-    <a href="https://weltenzyklopadie.miraheze.org/"><img src="img/wiki.svg" alt="">Wiki</a>
-    <a href="https://fayfayl.github.io/The_New_Concert/"><img src="img/game.svg" alt="">Game</a>
+    <a href="https://weltenzyklopadie.miraheze.org/wiki/Rundean_calendar"><img src="img/calendar.svg" alt="">Calendar</a>
+    <a href="./#whatsnew"><img src="img/new.svg" alt="">What's New</a>
   </div>
   <div id="logo">Chron</div>
   <div class="icons">
-    <a href="#sites"><img src="img/sites.svg" alt="">Sites</a>
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.svg" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.svg" alt="">Help</a>
   </div>
 </div>
 
 <div id="bar"></div>
 <div id="links">
-  <a href="https://weltenzyklopadie.miraheze.org/"><b>wiki</b></a> |
-  <a href="https://fayfayl.github.io/The_New_Concert/">game</a> |
-  <a href="#sites">sites</a> |
-  <button id="theme-toggle" type="button">dark mode</button>
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Weltenzyklop%C3%A4die:About"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
 </div>
 
 <form id="search" action="https://weltenzyklopadie.miraheze.org/w/index.php" method="get">
-  <input type="text" name="search" size="30" aria-label="Search Chron and the Weltenzyklopädie">
+  <input type="text" name="search" size="30" aria-label="Search Chron and Weltenzyklopädie">
   <input type="submit" value="Search">
   <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Search"><small><i>advanced</i></small></a>
 </form>
@@ -56,11 +65,12 @@
       </small>
     </div>
     <div class="category">
-      <a href="https://fayfayl.github.io/The_New_Concert/" class="head">The New Concert</a> <span class="new">new!</span>
+      <a href="https://fayfayl.github.io/The_New_Concert/" class="head">The New Concert</a> <span class="new">new!</span><br>
+      <small>A work in progress game.</small>
     </div>
     <div class="category">
       <a href="https://scriptconverter-chron.vercel.app/" class="head">Script Converter</a><br>
-      <small>Transliterate text between the Curan alphabet and other Chronic writing systems.</small>
+      <small>Transliterate text into other Chronic writing systems.</small>
     </div>
     <div class="category" id="sites">
       <span class="head">In-universe sites</span><br>
@@ -69,18 +79,17 @@
   </div>
 
   <div id="side">
-    <div class="box">
+    <div class="box" id="whatsnew">
       <div class="boxhead">What's New</div>
       <ul>
-        <li><small><a href="https://fayfayl.github.io/The_New_Concert/">The New Concert</a> is now linked from here</small></li>
-        <li><small>Chron home page opens</small></li>
+        <li><small>Ahoy!</small></li>
       </ul>
     </div>
   </div>
 </div>
 
 <div id="footer">
-  <small>Copyright &copy; 2026 Chron</small>
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
 </div>
 
 </div>
