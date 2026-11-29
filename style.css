@@ -181,6 +181,55 @@ span.head {
   margin-right: 6px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+#results .for {
+  text-align: center;
+}
+
+#results .rhead {
+  margin: 18px 0 6px;
+}
+
+#results .rhead b {
+  font-size: 1.2em;
+}
+
+#results ol {
+  margin: 0;
+  padding-left: 32px;
+}
+
+#results li {
+  margin-bottom: 14px;
+}
+
+#results ol.tight li {
+  margin-bottom: 2px;
+}
+
+#results blockquote {
+  margin: 6px 40px;
+}
+
+#results .note {
+  margin: 4px 0 0 32px;
+}
+
+#results .pages {
+  text-align: center;
+}
+
+#results .elsewhere {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grey);
+  text-align: center;
+  font-size: 13px;
+}
+
 #footer {
   margin-top: 28px;
   padding-top: 8px;

@@ -38,17 +38,19 @@
 </div>
 
 <form id="search" action="https://weltenzyklopadie.miraheze.org/w/index.php" method="get">
-  <input type="text" name="search" size="30" aria-label="Search the Weltenzyklopädie">
+  <input type="text" name="search" size="30" aria-label="Search Chron and the Weltenzyklopädie">
   <input type="submit" value="Search">
   <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Search"><small><i>advanced</i></small></a>
 </form>
+
+<div id="results" aria-live="polite" hidden></div>
 
 <div id="main">
   <div id="directory">
     <div class="category">
       <a href="https://weltenzyklopadie.miraheze.org/" class="head">Weltenzyklopädie</a><br>
       <small>
-        <a href="https://weltenzyklopadie.miraheze.org/wiki/Main_Page">Main Page</a>,
+        <a href="https://weltenzyklopadie.miraheze.org/wiki/Weltenzyklop%C3%A4die:About">About</a>,
         <a href="https://weltenzyklopadie.miraheze.org/wiki/Category:Countries_by_continent">Countries</a>,
         <a href="https://weltenzyklopadie.miraheze.org/wiki/Portal:Current_events">Current events</a>,
         <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Random">Random article</a>...
@@ -96,5 +98,6 @@
 
 </div>
 <script src="theme.js"></script>
+<script src="search.js"></script>
 </body>
 </html>
