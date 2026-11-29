@@ -69,9 +69,10 @@ small {
 }
 
 .icons img {
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   margin-bottom: 3px;
+  image-rendering: pixelated;
   filter: drop-shadow(2px 2px 0 #999999);
 }
 
