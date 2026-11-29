@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Chron</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+<div id="masthead">
+  <div class="icons">
+    <a href="calendar.html"><img src="img/calendar.gif" alt="">Calendar</a>
+    <a href="./#whatsnew"><img src="img/new.gif" alt="">What's New</a>
+  </div>
+  <a id="logo" href="./">Chron</a>
+  <div class="icons">
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.gif" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.gif" alt="">Help</a>
+  </div>
+</div>
+
+<div id="bar"></div>
+<div id="links">
+  <a href="about.html"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
+</div>
+
+<div id="help">
+  <h2>About Chron</h2>
+
+  <p>Chron is a constructed world whose present day is the year 2002. Philimania and Sovaland started it on
+  21 October 2023 as a successor to their earlier world, Gentu, and it is now built by a group of contributors
+  called the Chronic Worldbuilding Authority.</p>
+
+  <p><b>The world</b><br>
+  Five blocs share the world in an uneasy balance known as the Pax Atomica: the Therundian Bloc under Vosennac and
+  Fellnor-Avanta, the Internacional Bloc under the Ekuti Union, the Combine Bloc under Marimaa, the Meridonal Bloc
+  under the Three Nations, and the Holy Bloc under the Great Quan. Technology is that of the early 2000s, except for a
+  few bases on the moon and an internet a few years ahead of Earth's. Magic exists but is mostly confined to the
+  military, academia, medicine and power generation. The calendar works like the Gregorian one with its own names
+  for the months and days, and the clock keeps moving on the <a href="calendar.html">Calendar</a> page.</p>
+
+  <p><b>History</b><br>
+  Chron began as a map and grew into a timeline and a set of historical maps. In December 2023 the
+  <a href="https://weltenzyklopadie.miraheze.org/">Weltenzyklopädie</a>, a wiki left over from an earlier
+  collaboration, became its encyclopedia. Chron turned into a group project when its third member joined on
+  28 June 2024, its YouTube channel opened on 15 August 2024, and its dictionary, the
+  <a href="https://weltworterbuch.miraheze.org/">Weltwörterbuch</a>, followed on 20 April 2026.</p>
+
+  <p><b>Contributors</b><br>
+  Philimania and Sovaland, Flulf the Sos, Sulfur, 미르체아 지우르지우, Alababama, Cantonstudios, New Curonian,
+  Histepford and Olipszyc. The <a href="https://weltenzyklopadie.miraheze.org/wiki/Weltenzyklop%C3%A4die:About">Weltenzyklopädie's
+  About page</a> has the full history, former contributors included.</p>
+
+  <p><b>Elsewhere</b><br>
+  <a href="https://discord.gg/pQ6DBqrwxk">Discord</a> -
+  <a href="https://youtube.com/@chron_worldbuilding">YouTube</a></p>
+</div>
+
+<div id="footer">
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
+</div>
+
+</div>
+<script src="theme.js"></script>
+</body>
+</html>
