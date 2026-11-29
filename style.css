@@ -261,6 +261,39 @@ span.head {
   margin: 0 0 14px;
 }
 
+#help.blog .day {
+  margin: 0 0 24px;
+}
+
+#help.blog .day h3 {
+  margin: 0 0 12px;
+  padding: 3px 8px;
+  background: var(--boxhead);
+  border-left: 6px solid var(--frame);
+  font: bold 12px Verdana, Arial, Helvetica, sans-serif;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+#help.blog .post {
+  margin: 0 0 14px 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--grey);
+}
+
+#help.blog .post:last-child {
+  border-bottom: 0;
+}
+
+#help.blog .post p {
+  margin: 0 0 6px;
+}
+
+#help.blog .posted {
+  color: var(--muted);
+  font: 11px Verdana, Arial, Helvetica, sans-serif;
+}
+
 #results .for {
   text-align: center;
 }
