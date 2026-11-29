@@ -125,10 +125,39 @@ a#logo {
   text-align: center;
 }
 
-#search input[type="text"] {
+#search input[type="text"],
+#advanced input[type="text"],
+#advanced select {
   background: var(--field);
   color: var(--text);
   border: 2px inset var(--grey);
+}
+
+#advanced-head {
+  margin: 20px 0 14px;
+  text-align: center;
+  font-size: 18px;
+}
+
+#advanced {
+  display: table;
+  margin: 0 auto;
+}
+
+#advanced p {
+  margin: 0 0 8px;
+}
+
+#advanced .checks {
+  margin-left: 6px;
+}
+
+.searchon {
+  margin-top: 24px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grey);
+  text-align: center;
+  font-size: 13px;
 }
 
 #main {

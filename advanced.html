@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron Project - Advanced Search</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<meta name="description" content="Search the Chron Project site, Weltenzyklopädie and Weltwörterbuch with extra options.">
+<meta name="theme-color" content="#3366cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chron Project">
+<meta property="og:title" content="Chron Project - Advanced Search">
+<meta property="og:description" content="Search the Chron Project site, Weltenzyklopädie and Weltwörterbuch with extra options.">
+<meta property="og:url" content="https://chronproject.github.io/advanced.html">
+<meta property="og:image" content="https://chronproject.github.io/img/seal.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+<div id="masthead">
+  <div class="icons">
+    <a href="calendar.html"><img src="img/calendar.gif" alt="">Calendar</a>
+    <a href="whatsnew.html"><img src="img/new.gif" alt="">What's New</a>
+  </div>
+  <a id="logo" href="./">Chron</a>
+  <div class="icons">
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.gif" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.gif" alt="">Help</a>
+  </div>
+</div>
+
+<div id="bar"></div>
+<div id="links">
+  <a href="about.html"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
+</div>
+
+<h2 id="advanced-head">Chron Advanced Search</h2>
+
+<form id="advanced" action="./" method="get">
+  <p>
+    <input type="text" name="q" size="40" aria-label="Search terms">
+    <input type="submit" value="Advanced Search">
+  </p>
+  <p>
+    <label>Only show results from:
+      <select name="site">
+        <option value="">ALL</option>
+        <option value="chron">Chron Directory</option>
+        <option value="weltenzyklopadie">Weltenzyklopädie</option>
+        <option value="weltworterbuch">Weltwörterbuch</option>
+      </select>
+    </label>
+  </p>
+  <p>
+    Search:
+    <label><input type="radio" name="where" value="titles"> Titles Only</label>
+    <label><input type="radio" name="where" value="text" checked> Titles and Text</label>
+  </p>
+  <p class="checks">
+    <label><input type="checkbox" name="all" checked> Pages must match <b>all</b> search terms.</label><br>
+    <label><input type="checkbox" name="phrase"> Only show pages with the exact phrase.</label>
+  </p>
+</form>
+
+<p class="center"><small><a href="help.html">Help on Search</a></small></p>
+
+<p class="searchon">
+  search on:
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Special:Search">Weltenzyklopädie</a> -
+  <a href="https://weltworterbuch.miraheze.org/wiki/Special:Search">Weltwörterbuch</a>
+</p>
+
+<div id="footer">
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
+</div>
+
+</div>
+<script src="theme.js"></script>
+<script src="advanced.js"></script>
+</body>
+</html>
