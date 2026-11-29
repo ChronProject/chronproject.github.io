@@ -67,7 +67,7 @@
     table.appendChild(el('tr', { class: 'nav' }, [
       el('th', { colspan: '2', class: 'prev' }, [back]),
       el('th', { colspan: '3' }, [
-        el('span', { title: REAL_MONTHS[month] }, [MONTHS[month]]), ' ',
+        wikiLink(MONTHS[month], MONTHS[month], REAL_MONTHS[month]), ' ',
         wikiLink(String(year), String(year))
       ]),
       el('th', { colspan: '2', class: 'next' }, [forward])

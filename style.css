@@ -69,9 +69,14 @@ small {
 }
 
 .icons img {
-  width: 32px;
-  height: 32px;
-  margin-bottom: 2px;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 3px;
+  filter: drop-shadow(2px 2px 0 #999999);
+}
+
+:root[data-theme="dark"] .icons img {
+  filter: drop-shadow(2px 2px 0 #000000);
 }
 
 #logo {

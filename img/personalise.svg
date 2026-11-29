@@ -1,13 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
-<rect x="3" y="2" width="10" height="12" fill="#996633"/>
-<rect x="1" y="4" width="14" height="8" fill="#996633"/>
-<rect x="2" y="3" width="12" height="10" fill="#996633"/>
-<rect x="4" y="3" width="8" height="10" fill="#e8c99b"/>
-<rect x="2" y="5" width="12" height="6" fill="#e8c99b"/>
-<rect x="3" y="4" width="10" height="8" fill="#e8c99b"/>
-<rect x="4" y="5" width="2" height="2" fill="#cc0000"/>
-<rect x="7" y="4" width="2" height="2" fill="#3366cc"/>
-<rect x="10" y="5" width="2" height="2" fill="#33aa33"/>
-<rect x="4" y="8" width="2" height="2" fill="#ffcc00"/>
-<rect x="9" y="8" width="2" height="2" fill="#b38a55"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<path fill-rule="evenodd" d="M16 4C24.5 4 30 9 30 15.5C30 20.5 26.5 22.5 22.5 21.5C19.5 20.8 18.3 23.2 19.3 25.4C20.3 27.6 18.2 29 15 28.7C7.5 28 2 23 2 16C2 9 8 4 16 4ZM24 15.5a2.5 2.5 0 1 0 0.01 0Z" fill="#f2d6a2" stroke="#333333" stroke-width="1.5" stroke-linejoin="round"/>
+<circle cx="9" cy="13" r="2.6" fill="#cc0000" stroke="#333333" stroke-width="0.8"/>
+<circle cx="14.5" cy="9" r="2.6" fill="#3366cc" stroke="#333333" stroke-width="0.8"/>
+<circle cx="20.5" cy="9.2" r="2.6" fill="#33aa33" stroke="#333333" stroke-width="0.8"/>
+<circle cx="8.5" cy="19.5" r="2.6" fill="#ffcc00" stroke="#333333" stroke-width="0.8"/>
+<circle cx="13.5" cy="23.5" r="2.6" fill="#ffffff" stroke="#333333" stroke-width="0.8"/>
 </svg>
