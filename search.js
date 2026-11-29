@@ -342,7 +342,11 @@
         var args = parts.slice(1).filter(function (p) { return p.indexOf('=') === -1; });
         if (/^(wz|wt|wp|w|wikipedia)$/.test(name)) return (args[1] || args[0] || '').replace(/#.*$/, '');
         if (/^(l|m|link|mention)$/.test(name)) return args[2] || args[1] || '';
-        if (/^(lg|lb|label|q|qualifier|i|gloss)$/.test(name)) return args.length ? args[args.length - 1] : '';
+        if (/^(lb|label)$/.test(name)) {
+          var labels = args.slice(1).map(function (l) { return l === 'notcomp' ? 'not comparable' : l; });
+          return labels.length ? '(' + labels.join(', ') + ')' : '';
+        }
+        if (/^(lg|q|qualifier|i|gloss)$/.test(name)) return args.length ? args[args.length - 1] : '';
         return '';
       });
     } while (text !== before);
