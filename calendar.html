@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron Calendar</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+<div id="masthead">
+  <div class="icons">
+    <a href="calendar.html"><img src="img/calendar.svg" alt="">Calendar</a>
+    <a href="./#whatsnew"><img src="img/new.svg" alt="">What's New</a>
+  </div>
+  <a id="logo" href="./">Chron</a>
+  <div class="icons">
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.svg" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.svg" alt="">Help</a>
+  </div>
+</div>
+
+<div id="bar"></div>
+<div id="links">
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Weltenzyklop%C3%A4die:About"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
+</div>
+
+<div id="clock">
+  <div id="clock-date">&nbsp;</div>
+  <div id="clock-time">&nbsp;</div>
+  <small>The time in Chron now. A year in Chron passes in 1,900 real days, so a Chron day lasts about five real days.</small>
+</div>
+
+<table id="month"></table>
+<p class="center"><small><a href="#" id="this-month">This month</a> -
+<a href="https://weltenzyklopadie.miraheze.org/wiki/Rundean_calendar">About the Rundean calendar</a></small></p>
+
+<div id="footer">
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
+</div>
+
+</div>
+<script src="theme.js"></script>
+<script src="calendar.js"></script>
+</body>
+</html>

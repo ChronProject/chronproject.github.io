@@ -10,6 +10,7 @@
   --frame: #3366cc;
   --boxhead: #e0d0b0;
   --field: #ffffff;
+  --today: #ffff99;
 }
 
 :root[data-theme="dark"] {
@@ -24,6 +25,7 @@
   --frame: #3366cc;
   --boxhead: #4d4230;
   --field: #111144;
+  --today: #4d4d1a;
 }
 
 body {
@@ -185,6 +187,65 @@ span.head {
   display: none !important;
 }
 
+.center {
+  text-align: center;
+}
+
+#clock {
+  margin: 20px 0 18px;
+  text-align: center;
+}
+
+#clock-date {
+  font: bold 22px Georgia, "Times New Roman", serif;
+}
+
+#clock-time {
+  margin: 4px 0 8px;
+  font: bold 34px "Courier New", Courier, monospace;
+  letter-spacing: 2px;
+}
+
+#month {
+  width: 100%;
+  max-width: 490px;
+  margin: 0 auto;
+  border: 2px solid var(--frame);
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+#month tr.nav th.prev {
+  text-align: left;
+}
+
+#month tr.nav th.next {
+  text-align: right;
+}
+
+#month th,
+#month td {
+  padding: 4px 6px;
+  border: 1px solid var(--grey);
+  text-align: center;
+  font: 13px Arial, Helvetica, sans-serif;
+}
+
+#month tr.nav th {
+  background: var(--boxhead);
+  font-weight: bold;
+}
+
+#month tr.days th {
+  background: var(--grey);
+  font-size: 11px;
+}
+
+#month td.today {
+  background: var(--today);
+  font-weight: bold;
+}
+
 #help h2 {
   margin: 20px 0 12px;
   font: bold 20px Arial, Helvetica, sans-serif;
@@ -280,5 +341,18 @@ span.head {
 
   #search input[type="text"] {
     width: 55%;
+  }
+
+  #month th,
+  #month td {
+    padding: 4px 2px;
+  }
+
+  #month tr.days th {
+    font-size: 9px;
+  }
+
+  #clock-time {
+    font-size: 26px;
   }
 }
