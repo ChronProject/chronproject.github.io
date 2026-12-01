@@ -424,3 +424,48 @@ span.head {
     font-size: 26px;
   }
 }
+
+#help h2 img {
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+#help .boot {
+  text-align: center;
+}
+
+#help .boot img {
+  max-width: 100%;
+  height: auto;
+  border: 2px solid var(--frame);
+}
+
+#help .start img {
+  margin-right: 6px;
+  vertical-align: middle;
+  image-rendering: pixelated;
+  filter: drop-shadow(2px 2px 0 #999999);
+}
+
+:root[data-theme="dark"] #help .start img {
+  filter: drop-shadow(2px 2px 0 #000000);
+}
+
+#help ul.c2k {
+  padding-left: 8px;
+  list-style: none;
+}
+
+#help ul.c2k li {
+  margin-bottom: 4px;
+  padding-left: 22px;
+  text-indent: -22px;
+}
+
+#help ul.c2k img {
+  width: 16px;
+  height: 16px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  image-rendering: pixelated;
+}

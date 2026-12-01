@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chron Project - Citrouille Tarte 2000</title>
+<script>
+  (function () {
+    var theme = null;
+    try { theme = localStorage.getItem('chron-theme'); } catch (e) {}
+    if (!theme) theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+  })();
+</script>
+<meta name="description" content="Citrouille Tarte 2000 operating system, emulated in browser.">
+<meta name="theme-color" content="#3366cc">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chron Project">
+<meta property="og:title" content="Chron Project - Citrouille Tarte 2000">
+<meta property="og:description" content="Citrouille Tarte 2000 operating system, emulated in browser.">
+<meta property="og:url" content="https://chronproject.github.io/tarte2000.html">
+<meta property="og:image" content="https://chronproject.github.io/img/seal.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="page">
+
+<div id="masthead">
+  <div class="icons">
+    <a href="calendar.html"><img src="img/calendar.gif" alt="">Calendar</a>
+    <a href="whatsnew.html"><img src="img/new.gif" alt="">What's New</a>
+  </div>
+  <a id="logo" href="./">Chron</a>
+  <div class="icons">
+    <a href="#personalise" id="personalise-link"><img src="img/personalise.gif" alt="">Personalise</a>
+    <a href="help.html"><img src="img/help.gif" alt="">Help</a>
+  </div>
+</div>
+
+<div id="bar"></div>
+<div id="links">
+  <a href="about.html"><b>about Chron</b></a> |
+  <a href="https://github.com/ChronProject">source</a>
+</div>
+
+<div id="personalise" hidden>
+  <div class="box">
+    <div class="boxhead">Personalise Chron</div>
+    <p><small>Colour scheme:
+      <label><input type="radio" name="theme" value="light"> light</label>
+      <label><input type="radio" name="theme" value="dark"> dark</label>
+    </small></p>
+  </div>
+</div>
+
+<div id="help">
+  <h2><img src="img/citrouille.png" alt="" width="52" height="48">Citrouille Tarte 2000</h2>
+
+  <p>Tarte is the personal computer operating system developed by
+  <a href="https://weltenzyklopadie.miraheze.org/wiki/Citrouille">Citrouille</a>, a technology company from
+  Vosennac. Citrouille released Tarte 2000 on 31 Mithalvan 2000. It is still the latest version as of the time of writing (Mithalbruni 2002). The newest OS called the Tarte Copine is announced to be released later this year.</p>
+
+  <p>The emulator reconstructs the Tarte 2000 desktop in your browser at 800x600. There is nothing to install. Open it and click the screen to switch the "computer" on!</p>
+
+  <p class="boot"><a href="https://chronproject.github.io/Citrouille_2000_emulator/"><img src="img/tarte-boot.png" alt="Tarte 2000 start-up screen" width="440" height="190"></a></p>
+
+  <p class="start"><b><a href="https://chronproject.github.io/Citrouille_2000_emulator/"><img src="img/tarte.png" alt="" width="32" height="32">Start Tarte 2000</a></b></p>
+
+  <p><b>What's included</b></p>
+  <ul class="c2k">
+    <li><img src="img/c2k-pumpkin.png" alt=""><strike>Citrouille Search, web browser. Can't reach Chron's internet yet though</strike> (NOT IN YET)</li>
+    <li><img src="img/c2k-notepad.png" alt="">Notepad, Calculator, Command Prompt, Minesweeper, Citrouille Paint, Taperlettre word processor, probably some others I forgot</li>
+    <li><img src="img/c2k-computer.png" alt="">My Computer and File Explorer for browsing the computer's disks</li>
+    <li><img src="img/c2k-control.png" alt="">Control Panel and Help files</li>
+  </ul>
+
+  <p><b>Tips</b><br>
+  Right-click the black space around the screen to switch between sharp scaling and stretch-to-fit. Shortcuts like Ctrl+W, Ctrl+N and the Windows key won't work in the emulator, because your browser or operating system responds to them first unfortunately. Same for Ctrl+Alt+Delete, press Ctrl+Alt+End instead if the emulator wants you to do that.</p>
+</div>
+
+<div id="footer">
+  <small>Copyright &copy; 2023-2026 Chronic Worldbuilding Authority</small>
+</div>
+
+</div>
+<script src="theme.js"></script>
+</body>
+</html>

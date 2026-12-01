@@ -318,7 +318,7 @@
 
   // ---------------------------------------------------------------- this site
 
-  var SITE_PAGES = ['about.html', 'help.html', 'calendar.html', 'whatsnew.html'];
+  var SITE_PAGES = ['about.html', 'help.html', 'calendar.html', 'whatsnew.html', 'tarte2000.html'];
   var sitePageText = null;
 
   function textMatches(text, term) {
