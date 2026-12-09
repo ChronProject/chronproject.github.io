@@ -418,6 +418,81 @@
     });
   }
 
+  // ---------------------------------------------------------------- the Swanish Dictionary
+
+  var SWANISH = 'https://chronproject.github.io/Swanish_dictionary/';
+  var swanishWords = null;
+
+  // The Swanish Dictionary's words and affixes, fetched once.
+  function loadSwanish() {
+    if (!swanishWords) {
+      swanishWords = fetch(SWANISH + 'dictionary.json').then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      }).then(function (d) {
+        return (d.entries || []).map(function (e) { return { word: e.swanish, entry: e }; })
+          .concat((d.affixes || []).map(function (a) { return { word: a.affix, entry: a }; }));
+      });
+      swanishWords.catch(function () { swanishWords = null; });
+    }
+    return swanishWords;
+  }
+
+  // ƿ and þ typed as w and th: worth finds ƿorþ
+  function latin(s) {
+    return s.replace(/\u01bf/g, 'w').replace(/\u01f7/g, 'W').replace(/\u00fe/g, 'th').replace(/\u00de/g, 'Th');
+  }
+
+  // The dictionary page with a word looked up in one direction
+  function swanishLink(term, field) {
+    return SWANISH + '?q=' + encodeURIComponent(term) + (field === 'swanish' ? '&in=swanish' : '') + '#dictionary';
+  }
+
+  function showSwanish(query, words, box, mine) {
+    loadSwanish().then(function (all) {
+      if (mine !== run) return;
+      var hits = all.filter(function (x) {
+        var forms = (x.entry.forms || '').replace(/\([^)]*\)/g, '');
+        return queryMatches(query, x.word + ' ' + latin(x.word), [x.entry.kanish || '', forms, latin(forms)].join(' '));
+      });
+      if (!hits.length) return;
+      // the word or meaning itself first, then whole words, then words that start with the term, then the rest
+      var exact = new RegExp('^(' + words.join('|') + ')$', 'i');
+      var whole = new RegExp('(^|[^\\w\\u00c0-\\u024f])(' + words.join('|') + ')(?![\\w\\u00c0-\\u024f])', 'i');
+      var starts = new RegExp('(^|[^\\w\\u00c0-\\u024f])(' + words.join('|') + ')', 'i');
+      var rank = function (x) {
+        var names = [x.word, latin(x.word)].concat((x.entry.kanish || '').split(/\s*[,;]\s*/).map(function (k) {
+          return k.replace(/\s*\([^)]*\)/g, '');
+        }));
+        if (names.some(function (n) { return exact.test(n); })) return 0;
+        var all = names.join(' ; ');
+        return whole.test(all) ? 1 : starts.test(all) ? 2 : 3;
+      };
+      hits = hits.map(function (x, i) { return { x: x, r: rank(x), i: i }; })
+        .sort(function (a, b) { return a.r - b.r || a.i - b.i; })
+        .map(function (h) { return h.x; });
+      var shown = hits.slice(0, DICT_LIMIT);
+      var head = heading('Swanish Dictionary');
+      head.querySelector('.count').textContent = countText(0, shown.length, { titles: hits, more: false });
+      box.appendChild(head);
+      var list = el('ol');
+      shown.forEach(function (x) {
+        var li = el('li', {}, [el('a', { href: swanishLink(x.word, 'swanish') }, bolded(x.word, words))]);
+        li.appendChild(el('i', {}, [' (' + ['Swanish', x.entry.type].filter(Boolean).join(' ') + ')']));
+        if (x.entry.kanish) append(li, [' - '].concat(bolded(x.entry.kanish, words)));
+        list.appendChild(li);
+      });
+      box.appendChild(list);
+      if (hits.length > shown.length) {
+        // the dictionary page looks up one word in one column: the first term, where it matched more often
+        var term = unquote(query.clauses[0][0].text).replace(/\*+$/, '');
+        var inWord = hits.filter(function (x) { return textMatches(x.word, term); }).length;   // that page does not read th as þ
+        var field = inWord > hits.length - inWord ? 'swanish' : 'kanish';
+        box.appendChild(el('blockquote', {}, ['[ ', el('a', { href: swanishLink(term, field) }, ['more...']), ' ]']));
+      }
+    }).catch(function () {});
+  }
+
   function showCategories(q, query, words, box, mine) {
     find(API, '14', query, true).then(function (found) {
       var shown = found.titles.slice(0, CAT_LIMIT);
@@ -609,7 +684,12 @@
       results.appendChild(note('Type at least one word to search for; on its own, a minus sign only leaves words out.'));
     } else {
       if (!start) {
-        if (on('chron')) showSite(query, words, mine);
+        if (on('chron')) {
+          showSite(query, words, mine);
+          var swanishBox = el('div');
+          results.appendChild(swanishBox);
+          showSwanish(query, words, swanishBox, mine);
+        }
         if (on('weltenzyklopadie')) {
           var box = el('div');
           results.appendChild(box);
